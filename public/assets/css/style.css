@@ -498,3 +498,5 @@ body.modal-open { overflow: hidden; }
   .header--photo .nav { gap: 34px; }
   .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.12rem; }
 }
+/* название в шапке с фото — чуть ниже остальной строки */
+.header--photo .logo__name { position: relative; top: 6px; }
