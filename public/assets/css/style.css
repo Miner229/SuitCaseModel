@@ -503,12 +503,12 @@ body.modal-open { overflow: hidden; }
 /* заголовок-бренд на главной — ниже, ближе к тексту под ним (положение текста и кнопок не меняется) */
 .hero__title--brand { margin-top: .42em; margin-bottom: .1em; }
 
-/* ===== Главная: фон блока с заголовком — Plummett (Farrow & Ball № 272, экранное приближение #5D6266) ===== */
-:root { --c-plummett: #5d6266; }
+/* ===== Главная: фон блока с заголовком — Web Gray (Sherwin-Williams SW 7075, #616E7D) ===== */
+:root { --c-plummett: #616e7d; }
 .hero:not(.hero--city) { background: var(--c-plummett); color: #fff; }
 .hero:not(.hero--city) .hero__title { color: #fff; }
-.hero:not(.hero--city) .hero__lead { color: #eceeef; }
-.hero:not(.hero--city) .hero__facts { color: #e2e5e7; }
+.hero:not(.hero--city) .hero__lead { color: #f6f7f8; }
+.hero:not(.hero--city) .hero__facts { color: #f1f3f5; }
 .hero:not(.hero--city) .hero__facts b { color: #fff; }
 .hero:not(.hero--city) .btn--ghost { color: #fff; border-color: #fff; }
 .hero:not(.hero--city) .btn--ghost:hover { background: #fff; color: var(--c-plummett); border-color: #fff; }
