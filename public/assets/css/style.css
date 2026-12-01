@@ -525,3 +525,6 @@ body.modal-open { overflow: hidden; }
 .btn--block { width: auto; justify-self: start; align-self: flex-start; }
 .card__bottom .btn { width: auto; align-self: flex-start; }
 .filters__btns { justify-items: start; grid-auto-flow: column; justify-content: start; gap: 8px; }
+/* фото в верхнем блоке главной — на 15% меньше */
+.hero__img img { max-width: 306px; }
+@media (min-width: 960px) { .hero__img img { max-width: 391px; } }
