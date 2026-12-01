@@ -11,7 +11,7 @@ final class Settings
         'whatsapp' => '77001234567',
         'telegram' => 'chemodan_kz',
         'email' => 'info@example.kz',
-        'address' => 'г. Алматы, пр. Абая, 1 (демо-адрес)',
+        'address' => 'Алматы, ТЦ "QaraTau", ул. Щепкина, 35Б, 1-й этаж',
         'work_hours' => 'Ежедневно 10:00–20:00',
         'city_default' => 'Алматы',
         'instagram' => '',

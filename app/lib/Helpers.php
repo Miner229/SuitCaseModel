@@ -161,3 +161,24 @@ function social_links(array $s): array
     }
     return $out;
 }
+
+/** Адрес статического файла с отпечатком содержимого: при изменении файла меняется адрес и браузер не берёт старую копию из кэша. */
+function asset(string $path): string
+{
+    static $cache = [];
+    if (!isset($cache[$path])) {
+        $f = PUB . $path;
+        $cache[$path] = $path . (is_file($f) ? '?v=' . substr(md5_file($f), 0, 10) : '');
+    }
+    return $cache[$path];
+}
+
+/** Название бренда для логотипа: заглавная только первая буква (SADE-bag.kz → Sade-bag.kz), первая буква — отдельным span. */
+function brand_html(string $name): string
+{
+    $name = trim($name);
+    if ($name === '') return '';
+    $first = mb_strtoupper(mb_substr($name, 0, 1));
+    $rest = mb_strtolower(mb_substr($name, 1));
+    return '<span class="logo__first">' . e($first) . '</span>' . e($rest);
+}

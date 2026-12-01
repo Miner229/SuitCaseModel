@@ -27,13 +27,13 @@ $inCatalog = str_starts_with((string)$curPath, '/catalog/') || str_starts_with((
 <meta property="og:title" content="<?= e($seo->title) ?>">
 <meta property="og:description" content="<?= e($seo->description) ?>">
 <meta property="og:url" content="<?= e($seo->canonical) ?>">
-<meta property="og:image" content="<?= e($seo->ogImage ?: base_url('/assets/img/og.jpg')) ?>">
+<meta property="og:image" content="<?= e($seo->ogImage ?: base_url(asset('/assets/img/og.jpg'))) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="<?= e(asset('/assets/img/favicon.svg')) ?>" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<?= e(asset('/assets/img/apple-touch-icon.png')) ?>">
+<link rel="manifest" href="<?= e(asset('/manifest.webmanifest')) ?>">
 <link rel="preload" href="/assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(PUB . '/assets/css/style.css') ?>">
+<link rel="stylesheet" href="<?= e(asset('/assets/css/style.css')) ?>">
 <?php foreach ($seo->jsonLd as $ld) echo Seo::ldJson($ld), "\n"; ?>
 <?php if ($s['metrika_id'] && ctype_digit($s['metrika_id'])): ?>
 <script nonce="<?= e($nonce) ?>">
@@ -66,7 +66,7 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <header class="header">
   <div class="wrap header__in">
     <a class="logo" href="/" aria-label="<?= e($s['site_name']) ?> — на главную">
-      <img src="/assets/img/logo.svg" width="40" height="40" alt=""><span class="logo__name"><?= e($s['site_name']) ?></span>
+      <img src="<?= e(asset('/assets/img/logo.svg')) ?>" width="40" height="40" alt=""><span class="logo__name"><?= brand_html($s['site_name']) ?></span>
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
       <details class="nav-dd" data-dd>
@@ -110,7 +110,7 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <div class="logo logo--light"><img src="/assets/img/logo-light.svg" width="36" height="36" alt="" loading="lazy"><span class="logo__name"><?= e($s['site_name']) ?></span></div>
+      <div class="logo logo--light"><img src="<?= e(asset('/assets/img/logo-light.svg')) ?>" width="36" height="36" alt="" loading="lazy"><span class="logo__name"><?= brand_html($s['site_name']) ?></span></div>
       <p><?= e($s['site_tagline']) ?></p>
       <?php if ($social): ?><div class="socials"><?php foreach ($social as $k => $l): ?><a class="social social--<?= e($k) ?>" href="<?= e($l['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($l['label']) ?>" title="<?= e($l['label']) ?>" data-goal="click_<?= e($k) ?>"><?= icon($k, 20) ?></a><?php endforeach; ?></div><?php endif; ?>
       <p class="muted"><?= e($s['company_legal']) ?></p>
@@ -155,6 +155,6 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 </div>
 
 <?= View::partial('partials/modals', ['s' => $s]) ?>
-<script src="/assets/js/app.js?v=<?= filemtime(PUB . '/assets/js/app.js') ?>" defer></script>
+<script src="<?= e(asset('/assets/js/app.js')) ?>" defer></script>
 </body>
 </html>

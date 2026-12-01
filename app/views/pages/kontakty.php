@@ -43,7 +43,8 @@ if ($s['email']) $cards[] = ['mail', 'Email', $s['email'], 'mailto:' . $s['email
     </div>
     <?php if (trim($s['address']) !== ''): ?>
     <div class="contacts-map">
-      <iframe src="https://yandex.ru/map-widget/v1/?text=<?= rawurlencode($s['address']) ?>&amp;z=16" title="Карта: <?= e($s['address']) ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <?php $mapQ = trim(preg_replace(['/ТЦ\s*["«„]?[^"»“,]*["»“]?,?/u', '/,?\s*\d+-?(й|ый|ой)?\s*этаж/u'], '', $s['address']), ' ,'); ?>
+      <iframe src="https://yandex.ru/map-widget/v1/?text=<?= rawurlencode($mapQ) ?>&amp;z=16" title="Карта: <?= e($s['address']) ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <?php endif; ?>
   </div>

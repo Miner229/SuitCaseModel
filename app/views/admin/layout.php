@@ -5,7 +5,7 @@ $nav = ['/admin/' => 'Обзор', '/admin/products/' => 'Товары', '/admin
 ?><!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title><?= e($title) ?> — Админ-панель</title>
-<link rel="stylesheet" href="/assets/css/admin.css?v=<?= filemtime(PUB . '/assets/css/admin.css') ?>">
+<link rel="stylesheet" href="<?= e(asset('/assets/css/admin.css')) ?>">
 </head><body>
 <header class="a-head">
   <a class="a-logo" href="/admin/">⚙ <?= e(Settings::get('site_name')) ?></a>
@@ -24,5 +24,5 @@ $nav = ['/admin/' => 'Обзор', '/admin/products/' => 'Товары', '/admin
   <?php if ($flash): ?><div class="a-flash a-flash--<?= e($flash[0]) ?>" role="status"><?= e($flash[1]) ?></div><?php endif; ?>
   <?= $content ?>
 </main>
-<script src="/assets/js/admin.js?v=<?= filemtime(PUB . '/assets/js/admin.js') ?>" defer></script>
+<script src="<?= e(asset('/assets/js/admin.js')) ?>" defer></script>
 </body></html>

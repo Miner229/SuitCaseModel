@@ -135,6 +135,21 @@ if (Settings::get('demo_articles_seeded') !== '1') {
     Settings::set('demo_articles_seeded', '1');
 }
 
+// Адрес магазина (однократно; дальше меняется в Админке → Настройки)
+if (Settings::get('migr_address_qaratau') !== '1') {
+    Settings::set('address', Settings::DEFAULTS['address']);
+    Settings::set('city_default', 'Алматы');
+    Settings::set('migr_address_qaratau', '1');
+    echo "Адрес магазина обновлён\n";
+}
+
+// Название бренда: заглавная только первая буква (например «SADE-bag.kz» → «Sade-bag.kz»)
+$sn = Settings::get('site_name');
+if ($sn !== '' && preg_match('/^sade-bag\.kz$/iu', $sn) && $sn !== 'Sade-bag.kz') {
+    Settings::set('site_name', 'Sade-bag.kz');
+    echo "Название сайта: Sade-bag.kz\n";
+}
+
 foreach (Settings::DEFAULTS as $k => $v) {
     Db::run('INSERT IGNORE INTO settings (k, v) VALUES (?, ?)', [$k, $v]);
 }
