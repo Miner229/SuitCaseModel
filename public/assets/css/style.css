@@ -500,3 +500,5 @@ body.modal-open { overflow: hidden; }
 }
 /* название в шапке с фото — чуть ниже остальной строки */
 .header--photo .logo__name { position: relative; top: 6px; }
+/* заголовок-бренд на главной — ниже, ближе к тексту под ним (положение текста и кнопок не меняется) */
+.hero__title--brand { margin-top: .42em; margin-bottom: .1em; }
