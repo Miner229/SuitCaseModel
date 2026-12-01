@@ -442,21 +442,18 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ===================== Шапка с фото =====================
-   Фото на всю ширину и целиком: высота полосы = пропорции фото (1600×300 → 18.75vw).
-   Логотип, меню и телефон — поверх фото, внизу. При прокрутке фото уезжает вверх,
-   а у края экрана остаётся полоса прежней высоты (64 px) с меню — без скачков страницы. */
-.header--photo { position: sticky; top: min(0px, calc(64px - 18.75vw)); background: #dfe8ee var(--hdr-bg-sm) center top / cover no-repeat; border-bottom: 0; backdrop-filter: none; box-shadow: 0 2px 12px rgba(15,61,62,.12); }
+   Полоса 64 px на всю ширину окна, фото — фоном (cover), логотип, меню и телефон поверх.
+   Фото без обрезки: 3840×128 px для компьютеров (2× от 1920×64), 1170×192 px для телефонов (3× от 390×64). */
+.header--photo { position: sticky; top: 0; background: #dfe8ee var(--hdr-bg-sm) center 62% / cover no-repeat; border-bottom: 0; backdrop-filter: none; box-shadow: 0 2px 12px rgba(15,61,62,.12); }
 @media (min-width: 700px) { .header--photo { background-image: var(--hdr-bg); } }
-.header--photo .header__in { min-height: max(64px, 18.75vw); align-items: flex-end; }
-.header--photo .header__in > * { margin-bottom: 11px; }
-.header--photo .header__in > .nav { margin-bottom: 0; }
+.header--photo .header__in { min-height: 64px; }
 /* «стеклянные» плашки, чтобы логотип и меню читались поверх фото */
 .header--photo .logo,
 .header--photo .burger { background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(15,61,62,.12); }
 .header--photo .logo { padding: 3px 12px 3px 6px; border-radius: 999px; }
 .header--photo .header__wa, .header--photo .header__phone { box-shadow: 0 2px 10px rgba(15,61,62,.22); }
 @media (min-width: 960px) {
-  .header--photo .nav { margin-bottom: 11px !important; background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 3px; border-radius: 999px; box-shadow: 0 2px 10px rgba(15,61,62,.12); }
+  .header--photo .nav { background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 3px; border-radius: 999px; box-shadow: 0 2px 10px rgba(15,61,62,.12); }
   .header--photo .nav a, .header--photo .nav-dd summary { border-radius: 999px; padding-top: 6px; padding-bottom: 6px; }
   .header--photo .nav a:hover, .header--photo .nav-dd summary:hover, .header--photo .nav-dd[open] summary { background: rgba(15,61,62,.07); }
 }
