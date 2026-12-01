@@ -156,5 +156,6 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 
 <?= View::partial('partials/modals', ['s' => $s]) ?>
 <script src="<?= e(asset('/assets/js/app.js')) ?>" defer></script>
+<?php if ($curPath === '/'): ?><script src="<?= e(asset('/assets/js/palette.js')) ?>" defer></script><?php endif; ?>
 </body>
 </html>
