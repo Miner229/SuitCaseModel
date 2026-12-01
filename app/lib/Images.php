@@ -16,6 +16,12 @@ final class Images
         if (!in_array($w, self::SIZES, true)) {
             $w = 800;
         }
+        // Файл потерян (например, после обновления без постоянного диска) — показываем заглушку, а не «битую» картинку
+        static $exists = [];
+        $exists[$file] ??= is_file(UPLOADS . '/' . $file . '-800.webp');
+        if (!$exists[$file]) {
+            return '/assets/img/no-photo.svg';
+        }
         return '/uploads/' . rawurlencode($file) . '-' . $w . '.webp';
     }
 
