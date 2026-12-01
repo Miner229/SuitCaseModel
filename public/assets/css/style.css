@@ -475,3 +475,37 @@ body.modal-open { overflow: hidden; }
 .hero__title { font-family: "PT Serif", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--c-brand); }
 .hero__title--brand { font-size: clamp(2rem, 6.67vw, 3.83rem); letter-spacing: .03em; line-height: 1.05; } /* на 1/6 меньше прежнего */
 .hero__tld { font-size: .5em; letter-spacing: .02em; } /* «.KZ» — вдвое меньше названия */
+
+/* ===== Шапка с фото: крупнее элементы и больше промежутки (компьютеры) ===== */
+@media (min-width: 960px) {
+  .header--photo .header__in { gap: 26px; padding-left: 24px; padding-right: 24px; }
+  .header--photo .logo img { width: 42px; height: 42px; }
+  .header--photo .logo__name { font-size: 33px; }
+  .header--photo .nav { gap: 12px; }
+  .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.02rem; }
+  .header--photo .header__actions { gap: 12px; }
+  .header--photo .header__wa { width: 46px; height: 46px; }
+  .header--photo .header__phone { min-height: 46px; padding: 0 16px; font-size: 1.02rem; }
+}
+@media (min-width: 1100px) {
+  .header--photo .header__in { gap: 44px; padding-left: 32px; padding-right: 32px; }
+  .header--photo .logo img { width: 46px; height: 46px; }
+  .header--photo .logo__name { font-size: 36px; }
+  .header--photo .nav { gap: 22px; }
+  .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.06rem; }
+  .header--photo .header__actions { gap: 16px; }
+  .header--photo .header__wa { width: 48px; height: 48px; }
+  .header--photo .header__wa .ico { width: 25px; height: 25px; }
+  .header--photo .header__phone { min-height: 48px; padding: 0 20px; font-size: 1.06rem; }
+}
+@media (min-width: 1280px) {
+  .header--photo .logo img { width: 50px; height: 50px; }
+  .header--photo .logo__name { font-size: 40px; }
+  .header--photo .header__in { gap: 64px; }
+  .header--photo .nav { gap: 34px; }
+  .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.12rem; }
+  .header--photo .header__actions { gap: 20px; }
+  .header--photo .header__wa { width: 52px; height: 52px; }
+  .header--photo .header__wa .ico { width: 27px; height: 27px; }
+  .header--photo .header__phone { min-height: 52px; padding: 0 24px; font-size: 1.12rem; }
+}
