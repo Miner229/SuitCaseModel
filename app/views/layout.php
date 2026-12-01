@@ -63,7 +63,7 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
     <a href="/goroda/" class="hide-sm">Города доставки</a>
   </div>
 </div>
-<header class="header">
+<header class="header header--photo" style="--hdr-bg: url('<?= e(asset('/assets/img/header-bg-1600.webp')) ?>'); --hdr-bg-sm: url('<?= e(asset('/assets/img/header-bg-900.webp')) ?>')">
   <div class="wrap header__in">
     <a class="logo" href="/" aria-label="<?= e($s['site_name']) ?> — на главную">
       <img src="<?= e(asset('/assets/img/logo.svg')) ?>" width="40" height="40" alt=""><span class="logo__name"><?= brand_html($s['site_name']) ?></span>

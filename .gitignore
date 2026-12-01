@@ -6,3 +6,4 @@ tests/screenshots/
 tests/mock/telegram.log
 node_modules/
 dist/
+shots/

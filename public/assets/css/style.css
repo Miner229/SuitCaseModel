@@ -440,3 +440,26 @@ body.modal-open { overflow: hidden; }
   .burger span { left: 9px; }
   .burger span { top: 18px; }
 }
+
+/* ===================== Шапка с фото ===================== */
+.header--photo { background: #dde8ee var(--hdr-bg-sm) center 58% / cover no-repeat; border-bottom: 0; backdrop-filter: none; box-shadow: 0 1px 0 rgba(15,61,62,.08); }
+@media (min-width: 700px) { .header--photo { background-image: var(--hdr-bg); } }
+.header--photo .header__in { min-height: 84px; transition: min-height .25s ease; }
+.header--photo.is-scrolled .header__in { min-height: 64px; }
+.header--photo.is-scrolled { box-shadow: 0 6px 20px rgba(15,61,62,.15); }
+/* «стеклянные» плашки, чтобы логотип и меню читались на фоне неба и города */
+.header--photo .logo,
+.header--photo .burger { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(15,61,62,.12); }
+.header--photo .logo { padding: 5px 14px 5px 8px; border-radius: 999px; }
+.header--photo .header__wa, .header--photo .header__phone { box-shadow: 0 4px 16px rgba(15,61,62,.22); }
+@media (min-width: 960px) {
+  .header--photo { background-position: center 30%; }
+  .header--photo .header__in { min-height: 168px; align-items: flex-end; padding-bottom: 18px; }
+  .header--photo.is-scrolled .header__in { align-items: center; padding-bottom: 0; }
+  .header--photo.is-scrolled .header__in { min-height: 72px; }
+  .header--photo .nav { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 5px; border-radius: 999px; box-shadow: 0 4px 16px rgba(15,61,62,.12); }
+  .header--photo .nav a, .header--photo .nav-dd summary { border-radius: 999px; }
+  .header--photo .nav a:hover, .header--photo .nav-dd summary:hover, .header--photo .nav-dd[open] summary { background: rgba(15,61,62,.07); }
+}
+@media (max-width: 359px) { .header--photo .logo { padding: 4px 8px 4px 4px; } }
+@media (prefers-reduced-motion: reduce) { .header--photo .header__in { transition: none; } }

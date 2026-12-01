@@ -31,6 +31,13 @@
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  // ---------- Шапка с фото: при прокрутке становится компактной ----------
+  var hdr = $('.header--photo');
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
   // ---------- Выпадающее меню «Каталог»: закрытие по клику вне и по Escape ----------
   var dd = $('[data-dd]');
   if (dd) {
