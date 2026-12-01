@@ -528,3 +528,8 @@ body.modal-open { overflow: hidden; }
 /* фото в верхнем блоке главной — на 15% меньше */
 .hero__img img { max-width: 306px; }
 @media (min-width: 960px) { .hero__img img { max-width: 391px; } }
+
+/* ===== Верхняя полоса «Доставка по всему Казахстану»: фон #E4E4E4, тёмный текст ===== */
+.topbar { background: #e4e4e4; color: #2b3438; }
+.topbar a { color: #0f3d3e; }
+.topbar a:hover { color: var(--c-accent-d); }
