@@ -446,7 +446,7 @@ body.modal-open { overflow: hidden; }
    остальная полоса — размытая осветлённая копия того же фото. */
 .header--photo { position: sticky; background: #e4ecef var(--hdr-bg-sm) 50% 50% / contain no-repeat; border-bottom: 1px solid rgba(15,61,62,.1); backdrop-filter: none; }
 @media (min-width: 700px) { .header--photo { background-image: var(--hdr-bg); } }
-.header--photo::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--hdr-bg-sm) center / cover no-repeat; filter: blur(18px) saturate(1.1); opacity: .45; transform: scale(1.15); clip-path: inset(0); pointer-events: none; }
+.header--photo::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--hdr-bg-sm) center / cover no-repeat; filter: blur(18px) saturate(1.1); opacity: .45; clip-path: inset(0); pointer-events: none; }
 .header--photo .header__in { position: relative; z-index: 1; min-height: 64px; }
 .header--photo.is-scrolled { box-shadow: 0 6px 20px rgba(15,61,62,.15); }
 /* «стеклянные» плашки, чтобы логотип и меню читались на фоне фото */
