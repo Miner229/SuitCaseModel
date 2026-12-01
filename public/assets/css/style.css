@@ -444,7 +444,7 @@ body.modal-open { overflow: hidden; }
 /* ===================== Шапка с фото =====================
    Полоса 64 px на всю ширину окна, фото — фоном (cover), логотип, меню и телефон поверх.
    Фото без обрезки: 3840×128 px для компьютеров (2× от 1920×64), 1170×192 px для телефонов (3× от 390×64). */
-.header--photo { position: sticky; top: 0; background: #dfe8ee var(--hdr-bg-sm) center 62% / cover no-repeat; border-bottom: 0; backdrop-filter: none; box-shadow: 0 2px 12px rgba(15,61,62,.12); }
+.header--photo { position: sticky; top: 0; background: #dfe8ee var(--hdr-bg-sm) center 68% / cover no-repeat; border-bottom: 0; backdrop-filter: none; box-shadow: 0 2px 12px rgba(15,61,62,.12); }
 @media (min-width: 700px) { .header--photo { background-image: var(--hdr-bg); } }
 .header--photo .header__in { min-height: 64px; }
 /* «стеклянные» плашки, чтобы логотип и меню читались поверх фото */
@@ -463,4 +463,5 @@ body.modal-open { overflow: hidden; }
 @font-face { font-family: "PT Serif"; font-style: italic; font-weight: 700; font-display: swap; src: url("/assets/fonts/pt-serif-latin-700i.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "PT Serif"; font-style: italic; font-weight: 700; font-display: swap; src: url("/assets/fonts/pt-serif-cyrillic-700i.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 .hero__title { font-family: "PT Serif", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--c-brand); }
-.hero__title--brand { font-size: clamp(2.4rem, 8vw, 4.6rem); letter-spacing: .03em; line-height: 1.05; }
+.hero__title--brand { font-size: clamp(2rem, 6.67vw, 3.83rem); letter-spacing: .03em; line-height: 1.05; } /* на 1/6 меньше прежнего */
+.hero__tld { font-size: .5em; letter-spacing: .02em; } /* «.KZ» — вдвое меньше названия */

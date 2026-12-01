@@ -3,7 +3,8 @@
   <div class="wrap hero__in">
     <div class="hero__text">
       <?php $heroH1 = $page['h1'] ?: 'Чемоданы для путешествий с доставкой по Казахстану'; ?>
-      <h1 class="hero__title<?= mb_strlen($heroH1) <= 24 ? ' hero__title--brand' : '' ?>"><?= e($heroH1) ?></h1>
+      <?php $isBrand = mb_strlen($heroH1) <= 24; $dot = $isBrand ? mb_strrpos($heroH1, '.') : false; ?>
+      <h1 class="hero__title<?= $isBrand ? ' hero__title--brand' : '' ?>"><?php if ($dot !== false && $dot > 0): ?><?= e(mb_substr($heroH1, 0, $dot)) ?><span class="hero__tld"><?= e(mb_substr($heroH1, $dot)) ?></span><?php else: ?><?= e($heroH1) ?><?php endif; ?></h1>
       <p class="hero__lead">Ручная кладь по нормам Air Astana и FlyArystan, вместительные чемоданы для отпуска и семейные комплекты. Гарантия до 5 лет, оплата Kaspi, доставка от 1 дня.</p>
       <div class="hero__cta">
         <a class="btn btn--lg" href="/catalog/">Смотреть каталог</a>
