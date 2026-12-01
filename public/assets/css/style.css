@@ -442,25 +442,22 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ===================== Шапка с фото =====================
-   Полоса прежней высоты (64 px). Фото показано ЦЕЛИКОМ (contain), без обрезки;
-   остальная полоса — размытая осветлённая копия того же фото. */
-.header--photo { position: sticky; background: #e4ecef var(--hdr-bg-sm) 50% 50% / contain no-repeat; border-bottom: 1px solid rgba(15,61,62,.1); backdrop-filter: none; }
+   Фото на всю ширину и целиком: высота полосы = пропорции фото (1600×300 → 18.75vw).
+   Логотип, меню и телефон — поверх фото, внизу. При прокрутке фото уезжает вверх,
+   а у края экрана остаётся полоса прежней высоты (64 px) с меню — без скачков страницы. */
+.header--photo { position: sticky; top: min(0px, calc(64px - 18.75vw)); background: #dfe8ee var(--hdr-bg-sm) center top / cover no-repeat; border-bottom: 0; backdrop-filter: none; box-shadow: 0 2px 12px rgba(15,61,62,.12); }
 @media (min-width: 700px) { .header--photo { background-image: var(--hdr-bg); } }
-.header--photo::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--hdr-bg-sm) center / cover no-repeat; filter: blur(18px) saturate(1.1); opacity: .45; clip-path: inset(0); pointer-events: none; }
-.header--photo .header__in { position: relative; z-index: 1; min-height: 64px; }
-.header--photo.is-scrolled { box-shadow: 0 6px 20px rgba(15,61,62,.15); }
-/* «стеклянные» плашки, чтобы логотип и меню читались на фоне фото */
+.header--photo .header__in { min-height: max(64px, 18.75vw); align-items: flex-end; }
+.header--photo .header__in > * { margin-bottom: 11px; }
+.header--photo .header__in > .nav { margin-bottom: 0; }
+/* «стеклянные» плашки, чтобы логотип и меню читались поверх фото */
 .header--photo .logo,
-.header--photo .burger { background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(15,61,62,.1); }
+.header--photo .burger { background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(15,61,62,.12); }
 .header--photo .logo { padding: 3px 12px 3px 6px; border-radius: 999px; }
-.header--photo .header__wa, .header--photo .header__phone { box-shadow: 0 2px 10px rgba(15,61,62,.2); }
+.header--photo .header__wa, .header--photo .header__phone { box-shadow: 0 2px 10px rgba(15,61,62,.22); }
 @media (min-width: 960px) {
-  /* фото — в свободном промежутке между меню и телефоном */
-  .header--photo { background-image: none; }
-  .header--photo .nav { background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 3px; border-radius: 999px; box-shadow: 0 2px 10px rgba(15,61,62,.1); }
+  .header--photo .nav { margin-bottom: 11px !important; background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 3px; border-radius: 999px; box-shadow: 0 2px 10px rgba(15,61,62,.12); }
   .header--photo .nav a, .header--photo .nav-dd summary { border-radius: 999px; padding-top: 6px; padding-bottom: 6px; }
   .header--photo .nav a:hover, .header--photo .nav-dd summary:hover, .header--photo .nav-dd[open] summary { background: rgba(15,61,62,.07); }
 }
-@media (min-width: 1280px) { .header--photo { background-image: var(--hdr-bg); background-position: 68% 50%; } }
-@media (min-width: 1400px) { .header--photo { background-position: 66% 50%; } }
 @media (max-width: 359px) { .header--photo .logo { padding: 2px 8px 2px 3px; } }
