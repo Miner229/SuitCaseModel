@@ -483,9 +483,6 @@ body.modal-open { overflow: hidden; }
   .header--photo .logo__name { font-size: 33px; }
   .header--photo .nav { gap: 12px; }
   .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.02rem; }
-  .header--photo .header__actions { gap: 12px; }
-  .header--photo .header__wa { width: 46px; height: 46px; }
-  .header--photo .header__phone { min-height: 46px; padding: 0 16px; font-size: 1.02rem; }
 }
 @media (min-width: 1100px) {
   .header--photo .header__in { gap: 44px; padding-left: 32px; padding-right: 32px; }
@@ -493,10 +490,6 @@ body.modal-open { overflow: hidden; }
   .header--photo .logo__name { font-size: 36px; }
   .header--photo .nav { gap: 22px; }
   .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.06rem; }
-  .header--photo .header__actions { gap: 16px; }
-  .header--photo .header__wa { width: 48px; height: 48px; }
-  .header--photo .header__wa .ico { width: 25px; height: 25px; }
-  .header--photo .header__phone { min-height: 48px; padding: 0 20px; font-size: 1.06rem; }
 }
 @media (min-width: 1280px) {
   .header--photo .logo img { width: 50px; height: 50px; }
@@ -504,8 +497,4 @@ body.modal-open { overflow: hidden; }
   .header--photo .header__in { gap: 64px; }
   .header--photo .nav { gap: 34px; }
   .header--photo .nav > a, .header--photo .nav-dd summary { font-size: 1.12rem; }
-  .header--photo .header__actions { gap: 20px; }
-  .header--photo .header__wa { width: 52px; height: 52px; }
-  .header--photo .header__wa .ico { width: 27px; height: 27px; }
-  .header--photo .header__phone { min-height: 52px; padding: 0 24px; font-size: 1.12rem; }
 }
