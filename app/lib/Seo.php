@@ -57,8 +57,7 @@ final class Seo
                 'addressCountry' => 'KZ',
             ],
             'areaServed' => ['@type' => 'Country', 'name' => 'Казахстан'],
-            'openingHours' => 'Mo-Su 10:00-20:00',
-        ];
+        ] + (($same = array_values(array_map(fn($l) => $l['url'], array_diff_key(social_links($s), ['whatsapp' => 1])))) ? ['sameAs' => $same] : []);
     }
 
     public static function product(array $p, array $images): array

@@ -89,6 +89,41 @@ if (!$seeded && !isset($opt['no-demo']) && !Db::value('SELECT COUNT(*) FROM prod
 
 Settings::set('demo_seeded', '1');
 
+// Миграция 2026-12: «Наборы» → «Комплекты» (тексты, адреса со 301-редиректами), новое название сайта
+if (Settings::get('migr_komplekty') !== '1') {
+    $ru = fn(?string $t) => $t === null ? null : str_replace(['Наборы', 'наборы', 'Набор', 'набор', '/catalog/nabory/'], ['Комплекты', 'комплекты', 'Комплект', 'комплект', '/catalog/komplekty/'], $t);
+    $fix = function (string $table, string $key, array $cols) use ($ru): void {
+        foreach (Db::all("SELECT $key, " . implode(', ', $cols) . " FROM $table") as $r) {
+            $new = array_map($ru, array_intersect_key($r, array_flip($cols)));
+            if ($new != array_intersect_key($r, array_flip($cols))) {
+                Db::run("UPDATE $table SET " . implode(', ', array_map(fn($c) => "$c = ?", $cols)) . " WHERE $key = ?", [...array_values($new), $r[$key]]);
+            }
+        }
+    };
+    $fix('categories', 'id', ['name', 'h1', 'meta_title', 'meta_description', 'intro', 'seo_text']);
+    $fix('products', 'id', ['name', 'short_desc', 'description', 'meta_title', 'meta_description']);
+    $fix('product_images', 'id', ['alt']);
+    $fix('cities', 'id', ['intro', 'seo_text', 'delivery_text']);
+    $fix('articles', 'id', ['title', 'excerpt', 'body', 'meta_title', 'meta_description']);
+    $fix('pages', 'slug', ['meta_title', 'meta_description', 'h1', 'body']);
+    if (Db::value("SELECT id FROM categories WHERE slug = 'nabory'") && !Db::value("SELECT id FROM categories WHERE slug = 'komplekty'")) {
+        Db::run("UPDATE categories SET slug = 'komplekty' WHERE slug = 'nabory'");
+        Redirects::add('/catalog/nabory/', '/catalog/komplekty/', 'Наборы → Комплекты');
+    }
+    foreach (Db::all("SELECT id, slug FROM products WHERE slug LIKE 'nabor-%'") as $p) {
+        $ns = 'komplekt-' . substr($p['slug'], 6);
+        if (!Db::value('SELECT id FROM products WHERE slug = ?', [$ns])) {
+            Db::run('UPDATE products SET slug = ? WHERE id = ?', [$ns, $p['id']]);
+            Redirects::add('/product/' . $p['slug'] . '/', '/product/' . $ns . '/', 'Наборы → Комплекты');
+        }
+    }
+    if (in_array(Settings::get('site_name'), ['Чемодан.kz', ''], true)) {
+        Settings::set('site_name', 'Sade-bag.kz');
+    }
+    Settings::set('migr_komplekty', '1');
+    echo "Миграция: наборы → комплекты, название сайта\n";
+}
+
 if (Settings::get('demo_articles_seeded') !== '1') {
     if (!isset($opt['no-demo']) && !Db::value('SELECT COUNT(*) FROM articles')) {
         foreach (DEMO_ARTICLES as $i => $a) {

@@ -5,6 +5,8 @@ $nonce = Security::nonce();
 $navCats = [];
 try { $navCats = Catalog::categories(); } catch (Throwable) {}
 $curPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$social = social_links($s);
+$inCatalog = str_starts_with((string)$curPath, '/catalog/') || str_starts_with((string)$curPath, '/product/') || $curPath === '/kak-vybrat-chemodan/';
 ?><!doctype html>
 <html lang="ru">
 <head>
@@ -30,6 +32,7 @@ $curPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(PUB . '/assets/css/style.css') ?>">
 <?php foreach ($seo->jsonLd as $ld) echo Seo::ldJson($ld), "\n"; ?>
 <?php if ($s['metrika_id'] && ctype_digit($s['metrika_id'])): ?>
@@ -63,20 +66,28 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <header class="header">
   <div class="wrap header__in">
     <a class="logo" href="/" aria-label="<?= e($s['site_name']) ?> — на главную">
-      <img src="/assets/img/logo.svg" width="36" height="36" alt=""><span><?= e($s['site_name']) ?></span>
+      <img src="/assets/img/logo.svg" width="40" height="40" alt=""><span class="logo__name"><?= e($s['site_name']) ?></span>
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="/catalog/"<?= $curPath === '/catalog/' ? ' aria-current="page"' : '' ?>>Каталог</a>
-      <?php foreach ($navCats as $c): ?>
-        <a href="/catalog/<?= e($c['slug']) ?>/"<?= $curPath === '/catalog/' . $c['slug'] . '/' ? ' aria-current="page"' : '' ?>><?= e($c['name']) ?></a>
-      <?php endforeach; ?>
-      <a href="/dostavka-i-oplata/">Доставка</a>
+      <details class="nav-dd" data-dd>
+        <summary<?= $inCatalog ? ' aria-current="page"' : '' ?>>Каталог <?= icon('chevron', 16) ?></summary>
+        <div class="nav-dd__menu">
+          <a class="nav-dd__all" href="/catalog/">Все чемоданы <?= icon('arrow', 16) ?></a>
+          <?php foreach ($navCats as $c): ?>
+            <a href="/catalog/<?= e($c['slug']) ?>/"<?= $curPath === '/catalog/' . $c['slug'] . '/' ? ' aria-current="page"' : '' ?>><span><?= e($c['name']) ?></span><small><?= (int)$c['cnt'] ?> <?= plural((int)$c['cnt'], 'модель', 'модели', 'моделей') ?></small></a>
+          <?php endforeach; ?>
+          <a class="nav-dd__guide" href="/kak-vybrat-chemodan/">Как выбрать чемодан</a>
+        </div>
+      </details>
+      <a href="/dostavka-i-oplata/"<?= $curPath === '/dostavka-i-oplata/' ? ' aria-current="page"' : '' ?>>Доставка</a>
       <a href="/blog/"<?= str_starts_with((string)$curPath, '/blog/') ? ' aria-current="page"' : '' ?>>Блог</a>
-      <a href="/kontakty/">Контакты</a>
+      <a href="/kontakty/"<?= $curPath === '/kontakty/' ? ' aria-current="page"' : '' ?>>Контакты</a>
     </nav>
     <div class="header__actions">
-      <a class="header__phone" href="tel:<?= e($s['phone']) ?>" data-goal="click_phone"><?= e(phone_display($s['phone'])) ?></a>
-      <button class="btn btn--sm" type="button" data-modal="callback" data-goal="open_callback">Перезвоните мне</button>
+      <?php if (isset($social['whatsapp'])): ?>
+        <a class="header__wa" href="<?= e($social['whatsapp']['url']) ?>?text=<?= rawurlencode('Здравствуйте! Интересует чемодан') ?>" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp" data-goal="click_whatsapp"><?= icon('whatsapp', 22) ?></a>
+      <?php endif; ?>
+      <a class="header__phone" href="tel:<?= e($s['phone']) ?>" data-goal="click_phone" aria-label="Позвонить <?= e(phone_display($s['phone'])) ?>"><?= icon('phone', 18) ?><span><?= e(phone_display($s['phone'])) ?></span></a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span></button>
     </div>
   </div>
@@ -99,8 +110,9 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <div class="logo logo--light"><img src="/assets/img/logo.svg" width="32" height="32" alt="" loading="lazy"><span><?= e($s['site_name']) ?></span></div>
+      <div class="logo logo--light"><img src="/assets/img/logo-light.svg" width="36" height="36" alt="" loading="lazy"><span class="logo__name"><?= e($s['site_name']) ?></span></div>
       <p><?= e($s['site_tagline']) ?></p>
+      <?php if ($social): ?><div class="socials"><?php foreach ($social as $k => $l): ?><a class="social social--<?= e($k) ?>" href="<?= e($l['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($l['label']) ?>" title="<?= e($l['label']) ?>" data-goal="click_<?= e($k) ?>"><?= icon($k, 20) ?></a><?php endforeach; ?></div><?php endif; ?>
       <p class="muted"><?= e($s['company_legal']) ?></p>
     </div>
     <div>
@@ -131,9 +143,10 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <!-- Кнопки быстрой связи -->
 <div class="fab" id="fab">
   <div class="fab__list" id="fab-list" hidden>
-    <a class="fab__item fab__item--wa" href="https://wa.me/<?= e(preg_replace('/\D/', '', $s['whatsapp'])) ?>?text=<?= rawurlencode('Здравствуйте! Интересует чемодан') ?>" target="_blank" rel="noopener" data-goal="click_whatsapp">WhatsApp</a>
-    <?php if ($s['telegram']): ?><a class="fab__item fab__item--tg" href="https://t.me/<?= e(ltrim($s['telegram'], '@')) ?>" target="_blank" rel="noopener" data-goal="click_telegram">Telegram</a><?php endif; ?>
-    <a class="fab__item fab__item--ph" href="tel:<?= e($s['phone']) ?>" data-goal="click_phone">Позвонить</a>
+    <?php foreach (['whatsapp' => 'wa', 'telegram' => 'tg', 'instagram' => 'ig', 'facebook' => 'fb'] as $k => $cls): if (!isset($social[$k])) continue; ?>
+      <a class="fab__item fab__item--<?= $cls ?>" href="<?= e($social[$k]['url']) ?><?= $k === 'whatsapp' ? '?text=' . rawurlencode('Здравствуйте! Интересует чемодан') : '' ?>" target="_blank" rel="noopener" data-goal="click_<?= $k ?>"><?= icon($k, 18) ?> <?= e($social[$k]['label']) ?></a>
+    <?php endforeach; ?>
+    <a class="fab__item fab__item--ph" href="tel:<?= e($s['phone']) ?>" data-goal="click_phone"><?= icon('phone', 18) ?> Позвонить</a>
     <button class="fab__item fab__item--cb" type="button" data-modal="callback" data-goal="open_callback">Обратный звонок</button>
   </div>
   <button class="fab__toggle" type="button" aria-expanded="false" aria-controls="fab-list" aria-label="Связаться с нами">

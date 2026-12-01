@@ -1,4 +1,4 @@
-/* Чемодан.kz — клиентский скрипт. Без зависимостей, ~6 КБ. */
+/* Sade-bag.kz — клиентский скрипт. Без зависимостей, ~6 КБ. */
 (function () {
   'use strict';
   var d = document, body = d.body;
@@ -30,6 +30,13 @@
     var open = body.classList.toggle('nav-open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+
+  // ---------- Выпадающее меню «Каталог»: закрытие по клику вне и по Escape ----------
+  var dd = $('[data-dd]');
+  if (dd) {
+    d.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.open) { dd.open = false; dd.querySelector('summary').focus(); } });
+  }
 
   // ---------- Кнопки быстрой связи ----------
   var fabT = $('.fab__toggle'), fabL = $('#fab-list');

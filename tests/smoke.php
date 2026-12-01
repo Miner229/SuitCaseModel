@@ -301,6 +301,8 @@ foreach ($forms as $f) {
 t("Все формы ({$forms->length}) содержат согласие (обязательное), ссылку на текст, honeypot и токен", $forms->length >= 4 && $okForms);
 t('Попапы: обратный звонок, заказ, скидка, успех', !array_filter(['modal-callback', 'modal-order', 'modal-popup', 'modal-success'], fn($id) => !str_contains($html['/'], 'id="' . $id . '"')));
 t('Кнопки быстрой связи: WhatsApp, Telegram, звонок', str_contains($html['/'], 'https://wa.me/') && str_contains($html['/'], 'https://t.me/') && str_contains($html['/'], 'href="tel:+7'));
+t('Шапка: выпадающий каталог со всеми категориями, телефон-ссылка, WhatsApp, без «Перезвоните мне»', ($hx = dom($html['/'])) && $hx->query('//header//details[@data-dd]//a[@href="/catalog/komplekty/"]')->length === 1 && $hx->query('//header//a[contains(@class,"header__phone")][starts-with(@href,"tel:")]')->length === 1 && $hx->query('//header//a[contains(@class,"header__wa")]')->length === 1 && !str_contains($hx->query('//header')->item(0)->textContent, 'Перезвоните'));
+t('Старый адрес «Наборы» → 301 на «Комплекты»', str_ends_with(http('GET', '/catalog/nabory/')['headers']['location'] ?? '', '/catalog/komplekty/'));
 Db::run('DELETE FROM leads WHERE id > ?', [0]); // чистим тестовые заявки (стенд)
 
 // ============================================================

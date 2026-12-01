@@ -25,7 +25,7 @@ final class Security
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data: blob: $metrika $google https://www.google.com https://www.google.kz",
             "connect-src 'self' $metrika $google wss://mc.yandex.ru wss://mc.yandex.com",
-            "frame-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yandex.ru https://www.google.com https://www.googletagmanager.com",
+            "frame-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yandex.ru https://yandex.kz https://www.google.com https://www.googletagmanager.com",
             "font-src 'self'",
             "object-src 'none'",
             "base-uri 'self'",

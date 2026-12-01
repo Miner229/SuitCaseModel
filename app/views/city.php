@@ -2,7 +2,7 @@
 <section class="hero hero--city">
   <div class="wrap">
     <h1>Чемоданы <?= e($city['name_in']) ?></h1>
-    <p class="hero__lead"><?= e($city['intro'] ?: 'Купить чемодан ' . $city['name_in'] . ' с доставкой: ручная кладь, средние и большие модели, наборы. Оплата Kaspi, гарантия до 5 лет.') ?></p>
+    <p class="hero__lead"><?= e($city['intro'] ?: 'Купить чемодан ' . $city['name_in'] . ' с доставкой: ручная кладь, средние и большие модели, комплекты. Оплата Kaspi, гарантия до 5 лет.') ?></p>
     <div class="hero__cta">
       <a class="btn btn--lg" href="/catalog/">Каталог чемоданов</a>
       <button class="btn btn--lg btn--ghost" type="button" data-modal="callback" data-goal="open_callback">Консультация</button>

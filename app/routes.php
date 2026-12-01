@@ -74,7 +74,7 @@ function page_home(): never
     $s = Settings::all();
     $seo = new Seo(
         'Чемоданы купить в Казахстане — цены от ' . price_fmt(Catalog::filterOptions()['price_min']) . ' | ' . $s['site_name'],
-        'Интернет-магазин чемоданов: ручная кладь, средние и большие чемоданы, наборы. Доставка по Алматы, Астане и всему Казахстану. Гарантия до 5 лет, оплата Kaspi.',
+        'Интернет-магазин чемоданов: ручная кладь, средние и большие чемоданы, комплекты. Доставка по Алматы, Астане и всему Казахстану. Гарантия до 5 лет, оплата Kaspi.',
         '/'
     );
     $page = Pages::apply('home', $seo);
@@ -121,7 +121,7 @@ function page_catalog(?string $catSlug): never
         $seo = new Seo($cat['meta_title'] ?: $cat['name'] . ' — купить в Казахстане | ' . $s['site_name'], $cat['meta_description'] ?: $cat['intro'] ?? '', $path);
         $seo->crumbs([['Каталог', '/catalog/'], [$cat['name'], $path]]);
     } else {
-        $seo = new Seo('Каталог чемоданов — цены, размеры, характеристики | ' . $s['site_name'], 'Каталог чемоданов на колёсах: размеры S, M, L, XL и наборы. Поликарбонат, полипропилен, ABS. Фильтр по цене, размеру, материалу и цвету. Доставка по Казахстану.', $path);
+        $seo = new Seo('Каталог чемоданов — цены, размеры, характеристики | ' . $s['site_name'], 'Каталог чемоданов на колёсах: размеры S, M, L, XL и комплекты. Поликарбонат, полипропилен, ABS. Фильтр по цене, размеру, материалу и цвету. Доставка по Казахстану.', $path);
         $seo->crumbs([['Каталог', '/catalog/']]);
     }
     $page = $cat ? null : Pages::apply('catalog', $seo);
@@ -195,7 +195,7 @@ function page_city(string $slug): never
     $path = '/' . $city['slug'] . '/';
     $seo = new Seo(
         $city['meta_title'] ?: 'Чемоданы ' . $city['name_in'] . ' — купить с доставкой, цены | ' . $s['site_name'],
-        $city['meta_description'] ?: 'Купить чемодан ' . $city['name_in'] . ': ручная кладь, средние и большие, наборы. Доставка ' . $city['delivery_days'] . ', оплата Kaspi. Цены от ' . price_fmt(Catalog::filterOptions()['price_min']) . '.',
+        $city['meta_description'] ?: 'Купить чемодан ' . $city['name_in'] . ': ручная кладь, средние и большие, комплекты. Доставка ' . $city['delivery_days'] . ', оплата Kaspi. Цены от ' . price_fmt(Catalog::filterOptions()['price_min']) . '.',
         $path
     );
     $seo->crumbs([['Города доставки', '/goroda/'], [$city['name'], $path]]);

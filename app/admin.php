@@ -325,7 +325,7 @@ function admin_leads_export(): never
 }
 
 const SETTINGS_EDITABLE = [
-    'site_name', 'site_tagline', 'phone', 'whatsapp', 'telegram', 'email', 'address', 'work_hours', 'city_default', 'instagram',
+    'site_name', 'site_tagline', 'phone', 'whatsapp', 'telegram', 'email', 'address', 'work_hours', 'city_default', 'instagram', 'facebook',
     'metrika_id', 'ga4_id', 'gtm_id', 'yandex_verification', 'google_verification', 'consent_version', 'company_legal', 'popup_delay',
 ];
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 final class Settings
 {
     public const DEFAULTS = [
-        'site_name' => 'Чемодан.kz',
+        'site_name' => 'Sade-bag.kz',
         'site_tagline' => 'Чемоданы для путешествий с доставкой по Казахстану',
         'phone' => '+77001234567',
         'whatsapp' => '77001234567',
@@ -15,6 +15,7 @@ final class Settings
         'work_hours' => 'Ежедневно 10:00–20:00',
         'city_default' => 'Алматы',
         'instagram' => '',
+        'facebook' => '',
         'metrika_id' => '',
         'ga4_id' => '',
         'gtm_id' => '',

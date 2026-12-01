@@ -89,7 +89,9 @@ const PAGES = ['/', '/catalog/', '/catalog/ruchnaya-klad/', '/product/chemodan-a
       await page.goto(BASE + '/');
       t('Бургер-меню скрыто по умолчанию', !(await page.locator('#nav').isVisible()));
       await page.click('.burger');
-      t('Бургер-меню открывается', await page.locator('#nav a[href="/catalog/"]').isVisible());
+      t('Бургер-меню открывается', await page.locator('#nav a[href="/kontakty/"]').isVisible());
+      await page.click('.nav-dd summary');
+      t('Каталог раскрывается вниз со всеми категориями', await page.locator('.nav-dd__menu a[href="/catalog/komplekty/"]').isVisible() && await page.locator('.nav-dd__menu a[href="/catalog/"]').isVisible());
       await page.click('.burger');
       t('Бургер-меню закрывается', !(await page.locator('#nav').isVisible()));
       await page.click('.fab__toggle');
@@ -175,8 +177,12 @@ const PAGES = ['/', '/catalog/', '/catalog/ruchnaya-klad/', '/product/chemodan-a
       t('Цели Метрики: open_order, lead_order, lead_any', ['open_order', 'lead_order', 'lead_any'].every(g => goals.includes(g)), goals.join(','));
       await page.keyboard.press('Escape');
       t('Escape закрывает попап', !(await page.locator('#modal-success').isVisible()));
-      await page.click('.header__actions button[data-modal=callback]');
-      t('«Перезвоните мне» открывает попап обратного звонка', await page.locator('#modal-callback').isVisible());
+      t('В шапке кликабельный телефон и WhatsApp', /^tel:\+7\d{10}$/.test(await page.getAttribute('.header__phone', 'href')) && /^https:\/\/wa\.me\/\d{11}/.test(await page.getAttribute('.header__wa', 'href')));
+      await page.click('.nav-dd summary');
+      t('Десктоп: выпадающий каталог открывается и закрывается по Esc', await page.locator('.nav-dd__menu a[href="/catalog/srednie/"]').isVisible() && (await page.keyboard.press('Escape'), !(await page.evaluate(() => document.querySelector('[data-dd]').open))));
+      await page.click('.fab__toggle');
+      await page.click('.fab__item--cb');
+      t('«Обратный звонок» в кнопке связи открывает попап', await page.locator('#modal-callback').isVisible());
       await page.click('#modal-callback .modal__close');
       t('Крестик закрывает попап', !(await page.locator('#modal-callback').isVisible()));
       await page.click('a[href^="tel:"] >> nth=0').catch(() => {});

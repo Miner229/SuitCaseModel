@@ -3,7 +3,7 @@
   <div class="wrap hero__in">
     <div class="hero__text">
       <h1><?= e($page['h1'] ?: 'Чемоданы для путешествий с доставкой по Казахстану') ?></h1>
-      <p class="hero__lead">Ручная кладь по нормам Air Astana и FlyArystan, вместительные чемоданы для отпуска и семейные наборы. Гарантия до 5 лет, оплата Kaspi, доставка от 1 дня.</p>
+      <p class="hero__lead">Ручная кладь по нормам Air Astana и FlyArystan, вместительные чемоданы для отпуска и семейные комплекты. Гарантия до 5 лет, оплата Kaspi, доставка от 1 дня.</p>
       <div class="hero__cta">
         <a class="btn btn--lg" href="/catalog/">Смотреть каталог</a>
         <button class="btn btn--lg btn--ghost" type="button" data-modal="callback" data-goal="open_callback">Помочь с выбором</button>

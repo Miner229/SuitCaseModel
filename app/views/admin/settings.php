@@ -12,7 +12,9 @@ $f = function ($k, $label, $hint = '', $type = 'text') use ($s) {
       <?= $f('site_tagline', 'Слоган / описание') ?>
       <?= $f('phone', 'Телефон', 'любой формат, +7…') ?>
       <?= $f('whatsapp', 'WhatsApp', 'номер в формате 77001234567') ?>
-      <?= $f('telegram', 'Telegram для клиентов', 'username без @') ?>
+      <?= $f('telegram', 'Telegram', 'username или ссылка t.me/…') ?>
+      <?= $f('instagram', 'Instagram', 'username или ссылка instagram.com/…') ?>
+      <?= $f('facebook', 'Facebook', 'адрес страницы или ссылка facebook.com/…') ?>
       <?= $f('email', 'Email', '', 'email') ?>
       <?= $f('address', 'Адрес') ?>
       <?= $f('work_hours', 'Режим работы') ?>
