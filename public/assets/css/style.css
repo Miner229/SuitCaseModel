@@ -533,3 +533,10 @@ body.modal-open { overflow: hidden; }
 .topbar { background: #e4e4e4; color: #2b3438; }
 .topbar a { color: #0f3d3e; }
 .topbar a:hover { color: var(--c-accent-d); }
+
+/* ===== Логотип у левого края: название начинается там же, где чемодан на фоновом фото (~4.05% ширины окна).
+   Отступ = 4.05vw − ширина значка − промежуток 8 px ===== */
+@media (min-width: 700px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 48px)); } }
+@media (min-width: 960px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 50px)); } }
+@media (min-width: 1100px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 54px)); } }
+@media (min-width: 1280px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 58px)); } }
