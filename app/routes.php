@@ -410,9 +410,9 @@ function page_article(string $slug): never
         '@context' => 'https://schema.org', '@type' => 'BlogPosting', 'headline' => mb_substr($a['title'], 0, 110),
         'description' => $seo->description, 'mainEntityOfPage' => base_url($path),
         'datePublished' => date('c', strtotime($a['published_at'])), 'dateModified' => date('c', strtotime($a['updated_at'])),
-        'image' => $a['cover'] ? [base_url(Images::url($a['cover'], 1200))] : [base_url('/assets/img/og.jpg')],
+        'image' => $a['cover'] ? [base_url(Images::url($a['cover'], 1200))] : [base_url(asset('/assets/img/og.jpg'))],
         'author' => ['@type' => 'Organization', 'name' => $s['site_name'], 'url' => base_url('/')],
-        'publisher' => ['@type' => 'Organization', 'name' => $s['site_name'], 'logo' => ['@type' => 'ImageObject', 'url' => base_url('/assets/img/logo.svg')]],
+        'publisher' => ['@type' => 'Organization', 'name' => $s['site_name'], 'logo' => ['@type' => 'ImageObject', 'url' => base_url(asset('/assets/img/brand-logo.png'))]],
     ];
     $others = array_values(array_filter(Articles::published(4), fn($x) => $x['id'] !== $a['id']));
     View::page('article', ['seo' => $seo, 'a' => $a, 'others' => array_slice($others, 0, 3), 'products' => Catalog::featured(4)]);

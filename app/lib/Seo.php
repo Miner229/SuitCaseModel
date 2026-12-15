@@ -44,7 +44,7 @@ final class Seo
             'name' => $s['site_name'],
             'description' => $s['site_tagline'],
             'url' => base_url('/'),
-            'logo' => base_url(asset('/assets/img/logo.svg')),
+            'logo' => base_url(asset('/assets/img/brand-logo.png')),
             'image' => base_url(asset('/assets/img/og.jpg')),
             'telephone' => $s['phone'],
             'email' => $s['email'],

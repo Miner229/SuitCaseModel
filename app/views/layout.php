@@ -29,7 +29,7 @@ $inCatalog = str_starts_with((string)$curPath, '/catalog/') || str_starts_with((
 <meta property="og:url" content="<?= e($seo->canonical) ?>">
 <meta property="og:image" content="<?= e($seo->ogImage ?: base_url(asset('/assets/img/og.jpg'))) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="<?= e(asset('/assets/img/favicon.svg')) ?>" type="image/svg+xml">
+<link rel="icon" href="<?= e(asset('/assets/img/favicon.png')) ?>" type="image/png">
 <link rel="apple-touch-icon" href="<?= e(asset('/assets/img/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= e(asset('/manifest.webmanifest')) ?>">
 <link rel="preload" href="/assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,10 +63,10 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
     <a href="/goroda/" class="hide-sm">Города доставки</a>
   </div>
 </div>
-<header class="header header--photo">
+<header class="header header--photo header--strip" style="--strip: url('<?= e(asset('/assets/img/header-strip.webp')) ?>')">
   <div class="wrap header__in">
     <a class="logo logo--brand" href="/" aria-label="<?= e($s['site_name']) ?> — на главную">
-      <?php if ($bl = brand_logo(true)): ?><img src="<?= e($bl) ?>" alt="<?= e($s['site_name']) ?>"><?php else: ?><span class="sr"><?= e($s['site_name']) ?></span><?php endif; ?>
+      <span class="sr"><?= e($s['site_name']) ?></span><?php /* логотип нарисован на фоновой полосе шапки; ссылка лежит поверх него */ ?>
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
       <details class="nav-dd" data-dd>
