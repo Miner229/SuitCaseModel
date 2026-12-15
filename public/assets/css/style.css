@@ -625,3 +625,9 @@ body.modal-open { overflow: hidden; }
 .topbar { background: #bcbcbc; color: #1d2427; }
 .topbar a { color: #12161a; }
 .topbar a:hover { color: #335476; }
+
+/* ===== Главный блок и подвал — чёрные #000000 ===== */
+:root { --c-plummett: #000000; }
+.footer { background: #000; }
+.footer .social { background: rgba(255,255,255,.14); }
+.footer__bottom { border-top-color: rgba(255,255,255,.25); }
