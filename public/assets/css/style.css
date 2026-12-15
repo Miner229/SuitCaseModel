@@ -607,3 +607,6 @@ body.modal-open { overflow: hidden; }
 
 /* ===== Главный блок на главной: фон #202323 (шапка, верхняя полоса и подвал — без изменений) ===== */
 :root { --c-plummett: #202323; }
+/* картинка в главном блоке — ещё на треть меньше */
+.hero__img img { max-width: 204px; }
+@media (min-width: 960px) { .hero__img img { max-width: 261px; } }
