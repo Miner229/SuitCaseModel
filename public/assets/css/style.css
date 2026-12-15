@@ -610,3 +610,9 @@ body.modal-open { overflow: hidden; }
 /* картинка в главном блоке — ещё на треть меньше */
 .hero__img img { max-width: 204px; }
 @media (min-width: 960px) { .hero__img img { max-width: 261px; } }
+
+/* ===== Главный блок — тёмно-синий #12365A; верхняя полоса — коньячный коричневый #7A5230 в пару ===== */
+:root { --c-plummett: #12365a; }
+.topbar { background: #7a5230; color: #fff; }
+.topbar a { color: #fff; }
+.topbar a:hover { color: #ffd9b0; }
