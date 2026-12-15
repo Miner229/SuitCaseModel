@@ -620,3 +620,8 @@ body.modal-open { overflow: hidden; }
 /* ===== Главный блок и подвал — синий #335476 ===== */
 :root { --c-plummett: #335476; }
 .footer { background: #335476; }
+
+/* ===== Верхняя полоса — серая в тон неба на фото шапки (#BCBCBC), тёмный текст ===== */
+.topbar { background: #bcbcbc; color: #1d2427; }
+.topbar a { color: #12161a; }
+.topbar a:hover { color: #335476; }
