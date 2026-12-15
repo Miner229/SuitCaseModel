@@ -63,10 +63,10 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
     <a href="/goroda/" class="hide-sm">Города доставки</a>
   </div>
 </div>
-<header class="header header--photo" style="--hdr-bg: url('<?= e(asset('/assets/img/header-bg-1600.webp')) ?>'); --hdr-bg-sm: url('<?= e(asset('/assets/img/header-bg-900.webp')) ?>')">
+<header class="header header--photo">
   <div class="wrap header__in">
-    <a class="logo" href="/" aria-label="<?= e($s['site_name']) ?> — на главную">
-      <img src="<?= e(asset('/assets/img/logo.svg')) ?>" width="40" height="40" alt=""><span class="logo__name"><?= brand_html($s['site_name']) ?></span>
+    <a class="logo logo--brand" href="/" aria-label="<?= e($s['site_name']) ?> — на главную">
+      <?php if ($bl = brand_logo(true)): ?><img src="<?= e($bl) ?>" alt="<?= e($s['site_name']) ?>"><?php else: ?><span class="sr"><?= e($s['site_name']) ?></span><?php endif; ?>
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
       <details class="nav-dd" data-dd>
@@ -110,7 +110,7 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <div class="logo logo--light"><img src="<?= e(asset('/assets/img/logo-light.svg')) ?>" width="36" height="36" alt="" loading="lazy"><span class="logo__name"><?= brand_html($s['site_name']) ?></span></div>
+      <?php if ($bl = brand_logo(true)): ?><a class="logo logo--brand logo--footer" href="/"><img src="<?= e($bl) ?>" alt="<?= e($s['site_name']) ?>" loading="lazy"></a><?php endif; ?>
       <p><?= e($s['site_tagline']) ?></p>
       <?php if ($social): ?><div class="socials"><?php foreach ($social as $k => $l): ?><a class="social social--<?= e($k) ?>" href="<?= e($l['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($l['label']) ?>" title="<?= e($l['label']) ?>" data-goal="click_<?= e($k) ?>"><?= icon($k, 20) ?></a><?php endforeach; ?></div><?php endif; ?>
       <p class="muted"><?= e($s['company_legal']) ?></p>

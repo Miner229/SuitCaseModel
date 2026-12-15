@@ -540,3 +540,23 @@ body.modal-open { overflow: hidden; }
 @media (min-width: 960px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 50px)); } }
 @media (min-width: 1100px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 54px)); } }
 @media (min-width: 1280px) { .header--photo .header__in { padding-left: max(0px, calc(4.05vw - 58px)); } }
+
+/* ===================== Шапка и главный блок — один цвет #74797E, без фото ===================== */
+:root { --c-plummett: #74797e; } /* фон главного блока на главной */
+.header--photo, .header--photo.is-scrolled { background: #74797e; background-image: none; box-shadow: none; }
+@media (min-width: 700px) { .header--photo { background-image: none; } }
+.header--photo::after { display: none; }
+.header--photo.is-scrolled { box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+/* обычные отступы вместо привязки к чемодану на фото */
+.header--photo .header__in { padding-left: 16px; }
+@media (min-width: 960px) { .header--photo .header__in { padding-left: 24px; } }
+@media (min-width: 1100px) { .header--photo .header__in { padding-left: 32px; } }
+/* логотип компании — картинкой (знак + название); пока файла нет, место пустое */
+.logo--brand { padding: 0; background: none !important; box-shadow: none !important; min-width: 0; }
+.logo--brand img { display: block; width: auto; height: 52px; max-width: 240px; object-fit: contain; filter: none !important; }
+@media (min-width: 960px) { .logo--brand img { height: 64px; max-width: 300px; } }
+.logo--footer { display: inline-block; margin-bottom: 12px; }
+.logo--footer img { height: 56px; max-width: 260px; }
+/* читаемость на #74797E: белый — максимум (4.39); меню делаем «крупным текстом» по WCAG (≥18.66 px, жирный) */
+.hero:not(.hero--city) .hero__lead, .hero:not(.hero--city) .hero__facts { color: #fff; }
+@media (min-width: 960px) { .header--photo .nav > a, .header--photo .nav-dd summary { font-weight: 700; font-size: 1.17rem; } }

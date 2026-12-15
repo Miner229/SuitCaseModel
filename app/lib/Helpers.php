@@ -182,3 +182,16 @@ function brand_html(string $name): string
     $rest = mb_strtolower(mb_substr($name, 1));
     return '<span class="logo__first">' . e($first) . '</span>' . e($rest);
 }
+
+/** Файл логотипа компании (картинка целиком: знак + название). Положите brand-logo.svg/.png/.webp в public/assets/img/. */
+function brand_logo(bool $light = false): ?string
+{
+    foreach (($light ? ['brand-logo-light', 'brand-logo'] : ['brand-logo']) as $name) {
+        foreach (['svg', 'webp', 'png'] as $ext) {
+            if (is_file(PUB . "/assets/img/$name.$ext")) {
+                return asset("/assets/img/$name.$ext");
+            }
+        }
+    }
+    return null;
+}
