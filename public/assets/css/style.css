@@ -604,3 +604,6 @@ body.modal-open { overflow: hidden; }
 .footer__bottom { border-top-color: rgba(255,255,255,.35); }
 .footer .social { background: rgba(0,0,0,.18); }
 .footer .social:hover { background: var(--c-accent); text-decoration: none; }
+
+/* ===== Главный блок на главной: фон #202323 (шапка, верхняя полоса и подвал — без изменений) ===== */
+:root { --c-plummett: #202323; }
