@@ -110,7 +110,7 @@ ym(<?= (int)$s['metrika_id'] ?>,"init",{clickmap:true,trackLinks:true,accurateTr
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <?php if ($bl = brand_logo(true)): ?><a class="logo logo--brand logo--footer" href="/"><img src="<?= e($bl) ?>" alt="<?= e($s['site_name']) ?>" loading="lazy"></a><?php endif; ?>
+      <?php if ($bl = brand_logo(false)): ?><a class="logo logo--brand logo--footer" href="/"><img src="<?= e($bl) ?>" alt="<?= e($s['site_name']) ?>" loading="lazy"></a><?php endif; ?>
       <p><?= e($s['site_tagline']) ?></p>
       <?php if ($social): ?><div class="socials"><?php foreach ($social as $k => $l): ?><a class="social social--<?= e($k) ?>" href="<?= e($l['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($l['label']) ?>" title="<?= e($l['label']) ?>" data-goal="click_<?= e($k) ?>"><?= icon($k, 20) ?></a><?php endforeach; ?></div><?php endif; ?>
       <p class="muted"><?= e($s['company_legal']) ?></p>

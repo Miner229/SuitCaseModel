@@ -631,3 +631,11 @@ body.modal-open { overflow: hidden; }
 .footer { background: #000; }
 .footer .social { background: rgba(255,255,255,.14); }
 .footer__bottom { border-top-color: rgba(255,255,255,.25); }
+
+/* ===== Подвал — серый как верхняя полоса (#BCBCBC), тёмный текст и тёмный логотип ===== */
+.footer { background: #bcbcbc; color: #12161a; }
+.footer a, .footer span, .footer p, .footer .muted, .footer__bottom, .footer__h { color: #12161a; }
+.footer a:hover { color: #000; }
+.footer .social { background: rgba(0,0,0,.1); color: #12161a; }
+.footer .social:hover { background: var(--c-accent); color: #fff; }
+.footer__bottom { border-top-color: rgba(0,0,0,.2); }
