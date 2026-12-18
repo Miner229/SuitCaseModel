@@ -639,3 +639,11 @@ body.modal-open { overflow: hidden; }
 .footer .social { background: rgba(0,0,0,.1); color: #12161a; }
 .footer .social:hover { background: var(--c-accent); color: #fff; }
 .footer__bottom { border-top-color: rgba(0,0,0,.2); }
+
+/* ===== Главный блок — светло-серый #D4D4D4, тёмный текст ===== */
+:root { --c-plummett: #d4d4d4; }
+.hero:not(.hero--city) .hero__title, .hero:not(.hero--city) .hero__facts b { color: #111; }
+.hero:not(.hero--city) .hero__lead, .hero:not(.hero--city) .hero__facts { color: #1d2124; }
+.hero:not(.hero--city) .btn--ghost { color: #111; border-color: #111; }
+.hero:not(.hero--city) .btn--ghost:hover { background: #111; color: #fff; border-color: #111; }
+.hero:not(.hero--city) .hero__img img { box-shadow: 0 14px 30px rgba(0,0,0,.14); }

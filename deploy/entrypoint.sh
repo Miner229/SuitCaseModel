@@ -13,7 +13,9 @@ if [ -z "$APP_SECRET" ]; then
   echo "APP_SECRET не задан — сгенерирован временный. Задайте постоянный в переменных окружения."
 fi
 # Передаём переменные окружения в Apache/PHP
-for v in APP_ENV APP_URL APP_FORCE_HTTPS APP_DEBUG APP_SECRET DB_HOST DB_PORT DB_NAME DB_USER DB_PASS \
+# На Railway все запросы идут через их прокси — доверяем его заголовку с реальным IP посетителя
+if [ -n "${RAILWAY_ENVIRONMENT:-}${RAILWAY_PUBLIC_DOMAIN:-}" ] && [ -z "${TRUST_PROXY:-}" ]; then export TRUST_PROXY=1; fi
+for v in TRUST_PROXY APP_ENV APP_URL APP_FORCE_HTTPS APP_DEBUG APP_SECRET DB_HOST DB_PORT DB_NAME DB_USER DB_PASS \
          MYSQLHOST MYSQLPORT MYSQLDATABASE MYSQLUSER MYSQLPASSWORD RAILWAY_PUBLIC_DOMAIN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID TELEGRAM_API_BASE; do
   eval "val=\${$v:-}"
   [ -n "$val" ] && echo "PassEnv $v" >> /etc/apache2/conf-enabled/app-env.conf

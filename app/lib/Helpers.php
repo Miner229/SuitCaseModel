@@ -73,8 +73,21 @@ function slugify(string $s): string
 
 function client_ip(): string
 {
-    // За Cloudflare/прокси хостинга доверяем только REMOTE_ADDR, иначе IP легко подделать.
-    return substr((string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'), 0, 45);
+    // По умолчанию доверяем только REMOTE_ADDR (заголовки X-Forwarded-For посетитель может подделать).
+    // За прокси хостинга (Railway и т.п.) все запросы приходят с адреса прокси — тогда TRUST_PROXY=1:
+    // берём X-Real-IP или ПОСЛЕДНИЙ адрес в X-Forwarded-For — его дописывает сам прокси, подделать нельзя.
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    if (Env::get('TRUST_PROXY') === '1') {
+        $real = trim((string)($_SERVER['HTTP_X_REAL_IP'] ?? ''));
+        if ($real === '' && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            $parts = array_map('trim', explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']));
+            $real = (string)end($parts);
+        }
+        if (filter_var($real, FILTER_VALIDATE_IP)) {
+            $ip = $real;
+        }
+    }
+    return substr($ip, 0, 45);
 }
 
 function str_limit(string $s, int $len): string
