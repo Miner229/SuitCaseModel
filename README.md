@@ -25,6 +25,10 @@ tests/             автотесты (см. TESTING.md)
 .env               настройки сервера и секреты (создаётся из .env.example)
 ```
 
+## Разработка с ИИ-агентами
+
+Claude Code работает по конвейеру «архитектор → агенты API, сайт, тесты → критик → ревью → деплой»: команда `/senior <задача>`. Правила — в [CLAUDE.md](CLAUDE.md), процесс — в [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+
 ## Демо-ссылка и запуск на своём компьютере
 
 - **Railway (публичная ссылка для показа):** пошагово в [docs/DEPLOY-RAILWAY.md](docs/DEPLOY-RAILWAY.md).

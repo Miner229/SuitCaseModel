@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -l *)",
+      "Bash(php tests/smoke.php http://localhost*)",
+      "Bash(node tests/e2e.js http://localhost*)",
+      "Bash(php tests/postdeploy.php *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push origin main*)",
+      "Read(./.env)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.php) out=$(php -l \"$f\" 2>&1) || { echo \"$out\" >&2; exit 2; } ;; esac; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,3 +6,5 @@ storage/logs/*.log
 public/uploads/*.webp
 tests/screenshots
 tests/mock/telegram.log
+.claude
+CLAUDE.md
