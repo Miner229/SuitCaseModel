@@ -18,6 +18,7 @@ foreach (['size', 'material', 'color', 'brand'] as $k) {
 }
 if ($f['price_min'] !== null) $chips[] = ['от ' . price_fmt($f['price_min']), Catalog::filterUrl($basePath, $f, ['price_min' => null])];
 if ($f['price_max'] !== null) $chips[] = ['до ' . price_fmt($f['price_max']), Catalog::filterUrl($basePath, $f, ['price_max' => null])];
+if (($f['weight_max'] ?? null) !== null) $chips[] = ['вес до ' . num_fmt($f['weight_max']) . ' кг', Catalog::filterUrl($basePath, $f, ['weight_max' => null])];
 if ($f['wheels'] !== null) $chips[] = [$f['wheels'] . ' колеса', Catalog::filterUrl($basePath, $f, ['wheels' => null])];
 if ($f['expandable']) $chips[] = ['С расширением', Catalog::filterUrl($basePath, $f, ['expandable' => false])];
 if ($f['in_stock']) $chips[] = ['В наличии', Catalog::filterUrl($basePath, $f, ['in_stock' => false])];

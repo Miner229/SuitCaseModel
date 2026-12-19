@@ -16,12 +16,14 @@
 ## Команды
 ```bash
 php -l <файл>                                          # синтаксис PHP (хук делает сам после правки)
-php -S localhost:8000 -t public public/router.php      # локальный сервер
-php tests/smoke.php http://localhost:8000              # HTTP-тесты (163 проверки)
-node tests/e2e.js http://localhost:8000                # браузерные тесты Playwright (60 проверок)
+bash bin/dev-stand.sh                                  # весь стенд: MariaDB, тестовая БД, .env, мок Telegram, сервер
+php -S localhost:8000 -t public public/router.php      # только сервер сайта
+php tests/smoke.php http://localhost:8000              # HTTP-тесты (197 проверок)
+node tests/e2e.js http://localhost:8000                # браузерные тесты Playwright (71 проверка)
 php tests/postdeploy.php https://sade-bag.kz           # проверка боевого сайта, только чтение
 ```
-Стенд для тестов: `.env` из `.env.example` (APP_ENV=development, тестовая БД), мок Telegram — `php -S 127.0.0.1:8099 tests/mock/telegram.php`.
+Стенд для тестов поднимает `bin/dev-stand.sh` (нужна MariaDB: `apt-get install -y mariadb-server`, в облаке — окружение «SuitCaseModel»).
+Известный провал smoke на чистой установке: «Старый адрес «Наборы» → 301 на «Комплекты»» — редиректа нет в install.php.
 
 ## Конвейер
 Фичи, которые задевают и бэкенд, и сайт, делаются через `/senior <задача>` (см. `docs/AI-WORKFLOW.md`):

@@ -33,7 +33,7 @@ final class Catalog
     {
         $f = [
             'size' => [], 'material' => [], 'color' => [], 'brand' => [],
-            'price_min' => null, 'price_max' => null, 'wheels' => null, 'expandable' => false, 'in_stock' => false,
+            'price_min' => null, 'price_max' => null, 'weight_max' => null, 'wheels' => null, 'expandable' => false, 'in_stock' => false,
             'sort' => 'popular',
         ];
         $opts = self::filterOptions();
@@ -45,6 +45,12 @@ final class Catalog
         foreach (['price_min', 'price_max'] as $k) {
             if (isset($q[$k]) && is_scalar($q[$k]) && ctype_digit((string)$q[$k])) {
                 $f[$k] = (int)$q[$k];
+            }
+        }
+        if (isset($q['weight_max']) && is_scalar($q['weight_max'])) {
+            $s = str_replace(',', '.', trim((string)$q['weight_max']));
+            if (preg_match('/^\d{1,3}(?:\.\d{1,2})?$/', $s) && (float)$s > 0 && (float)$s <= 100) {
+                $f['weight_max'] = (float)$s;
             }
         }
         if (isset($q['wheels']) && in_array((string)$q['wheels'], ['2', '4'], true)) {
@@ -61,7 +67,7 @@ final class Catalog
     public static function hasFilters(array $f): bool
     {
         return $f['size'] || $f['material'] || $f['color'] || $f['brand'] || $f['price_min'] !== null
-            || $f['price_max'] !== null || $f['wheels'] !== null || $f['expandable'] || $f['in_stock'] || $f['sort'] !== 'popular';
+            || $f['price_max'] !== null || $f['weight_max'] !== null || $f['wheels'] !== null || $f['expandable'] || $f['in_stock'] || $f['sort'] !== 'popular';
     }
 
     public static function filterOptions(): array
@@ -73,7 +79,8 @@ final class Catalog
         $col = fn(string $c) => array_map('strval', array_column(
             Db::all("SELECT DISTINCT $c AS v FROM products WHERE is_active = 1 AND $c <> '' ORDER BY $c"), 'v'
         ));
-        $range = Db::one('SELECT MIN(price) mn, MAX(price) mx FROM products WHERE is_active = 1') ?: ['mn' => 0, 'mx' => 0];
+        $range = Db::one('SELECT MIN(price) mn, MAX(price) mx, MIN(weight_kg) wmn, MAX(weight_kg) wmx FROM products WHERE is_active = 1')
+            ?: ['mn' => 0, 'mx' => 0, 'wmn' => null, 'wmx' => null];
         $sizes = $col('size_label');
         $order = array_keys(self::SIZES);
         usort($sizes, fn($a, $b) => array_search($a, $order, true) <=> array_search($b, $order, true));
@@ -84,6 +91,8 @@ final class Catalog
             'brand' => $col('brand'),
             'price_min' => (int)$range['mn'],
             'price_max' => (int)$range['mx'],
+            'weight_min' => $range['wmn'] !== null ? (float)$range['wmn'] : null,
+            'weight_max' => $range['wmx'] !== null ? (float)$range['wmx'] : null,
         ];
     }
 
@@ -109,6 +118,10 @@ final class Catalog
         if (($f['price_max'] ?? null) !== null) {
             $where[] = 'p.price <= ?';
             $params[] = $f['price_max'];
+        }
+        if (($f['weight_max'] ?? null) !== null) {
+            $where[] = 'p.weight_kg > 0 AND p.weight_kg <= CAST(? AS DECIMAL(5,2))';
+            $params[] = number_format($f['weight_max'], 2, '.', '');
         }
         if (($f['wheels'] ?? null) !== null) {
             $where[] = 'p.wheels = ?';
@@ -195,8 +208,12 @@ final class Catalog
         foreach (['size', 'material', 'color', 'brand'] as $k) {
             if (!empty($q[$k])) $out[$k] = array_values($q[$k]);
         }
-        foreach (['price_min', 'price_max', 'wheels'] as $k) {
-            if (($q[$k] ?? null) !== null) $out[$k] = $q[$k];
+        foreach (['price_min', 'price_max', 'weight_max', 'wheels'] as $k) {
+            if (($q[$k] ?? null) !== null) {
+                $v = $q[$k];
+                // float без лишних нулей: 3.0 → «3», 2.50 → «2.5»
+                $out[$k] = is_float($v) ? rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.') : $v;
+            }
         }
         if (!empty($q['expandable'])) $out['expandable'] = 1;
         if (!empty($q['in_stock'])) $out['in_stock'] = 1;

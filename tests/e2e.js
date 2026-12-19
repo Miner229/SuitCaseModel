@@ -114,6 +114,25 @@ const PAGES = ['/', '/catalog/', '/catalog/ruchnaya-klad/', '/product/chemodan-a
       t('Цель Метрики «catalog_filter»', (await page.evaluate(() => window.__goals)).includes('catalog_filter'));
       await page.reload();
       t('После перезагрузки фильтр сохраняется', +(await page.textContent('[data-count]')) === sCount && await page.isChecked('#filters input[value="S"]'));
+      // Фильтр «Вес до N кг»
+      await page.goto(BASE + '/catalog/');
+      const wExp = await page.evaluate(async () => (await (await fetch('/api/products/?weight_max=3')).json()).count);
+      const wTotal = +(await page.textContent('[data-count]'));
+      await page.click('.filters-toggle');
+      t('Поле «Вес до» видно в панели фильтров', await page.locator('#f-weight-max').isVisible());
+      await page.fill('#f-weight-max', '3');
+      await page.press('#f-weight-max', 'Tab');
+      await page.waitForFunction(n => +document.querySelector('[data-count]').textContent !== n, wTotal, { timeout: 5000 }).catch(() => {});
+      const wCount = +(await page.textContent('[data-count]'));
+      t(`Фильтр «вес до 3 кг» без перезагрузки (${wTotal} → ${wCount}, API: ${wExp})`, wCount === wExp && wCount > 0 && wCount < wTotal);
+      t('URL содержит weight_max=3', new URL(page.url()).searchParams.get('weight_max') === '3', page.url());
+      const weights = await page.$$eval('.card', cards => cards.map(c => {
+        const li = [...c.querySelectorAll('.card__specs li')].find(l => /кг/.test(l.textContent));
+        return li ? parseFloat(li.textContent.replace(/\s/g, '').replace(',', '.')) : NaN;
+      }));
+      t('У каждой карточки вес ≤ 3 кг', weights.length === wCount && weights.every(w => w > 0 && w <= 3), JSON.stringify(weights));
+      await page.reload();
+      t('После перезагрузки поле «Вес до» = 3', (await page.inputValue('#f-weight-max')) === '3' && +(await page.textContent('[data-count]')) === wExp);
       await ctx.close();
     }
 
@@ -137,6 +156,21 @@ const PAGES = ['/', '/catalog/', '/catalog/ruchnaya-klad/', '/product/chemodan-a
       await page.click('.chip');
       await page.waitForLoadState('load');
       t('Чип фильтра сбрасывает его', !page.url().includes('price_max'));
+      await page.goto(BASE + '/catalog/');
+      const w25Exp = await page.evaluate(async () => (await (await fetch('/api/products/?weight_max=2.5')).json()).count);
+      const w25Total = +(await page.textContent('[data-count]'));
+      await page.fill('#f-weight-max', '2.5');
+      await page.press('#f-weight-max', 'Tab');
+      await page.waitForFunction(n => +document.querySelector('[data-count]').textContent !== n, w25Total, { timeout: 5000 }).catch(() => {});
+      t(`Фильтр «вес до 2.5 кг» на десктопе (API: ${w25Exp})`, +(await page.textContent('[data-count]')) === w25Exp && w25Exp > 0);
+      const wChip = page.locator('.chip', { hasText: 'вес до 2,5 кг' });
+      t('Чип «вес до 2,5 кг»', (await wChip.count()) === 1);
+      if (await wChip.count()) {
+        await wChip.first().click();
+        await page.waitForLoadState('load');
+        await page.waitForTimeout(300);
+      }
+      t('Клик по чипу веса убирает weight_max из URL', (await wChip.count()) === 0 && !page.url().includes('weight_max'));
       await page.goto(BASE + '/catalog/');
       await page.click('.card__title a >> nth=0');
       await page.waitForLoadState('load');

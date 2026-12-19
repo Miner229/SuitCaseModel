@@ -30,6 +30,12 @@
         </div>
       </fieldset>
       <fieldset>
+        <legend><label for="f-weight-max">Вес до, кг</label></legend>
+        <div class="range range--one">
+          <input type="number" id="f-weight-max" name="weight_max" min="0" step="any" inputmode="decimal" placeholder="<?= ($options['weight_max'] ?? null) !== null ? 'до ' . e(num_fmt($options['weight_max'])) : 'например, 3' ?>" value="<?= ($f['weight_max'] ?? null) !== null ? e((string)(float)$f['weight_max']) : '' ?>">
+        </div>
+      </fieldset>
+      <fieldset>
         <legend>Материал</legend>
         <?php foreach ($options['material'] as $v): ?>
           <label class="check"><input type="checkbox" name="material[]" value="<?= e($v) ?>"<?= in_array($v, $f['material'], true) ? ' checked' : '' ?>><span><?= e($v) ?></span></label>

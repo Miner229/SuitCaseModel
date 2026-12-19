@@ -227,6 +227,81 @@ foreach ($imgs as $i) { $rr = http('GET', $i->getAttribute('src')); if ($rr['cod
 t('Фото товара отдаются в WebP', $imgs->length > 0 && $okImg);
 t('Мусор в фильтрах игнорируется (SQL-инъекция/XSS)', http('GET', "/catalog/?size[]=S'%20OR%201=1--&sort=<script>&price_min=abc")['code'] === 200 && !str_contains(http('GET', '/catalog/?sort=<script>alert(1)</script>')['body'], '<script>alert(1)'));
 
+// --- Фильтр «Вес до N кг» (weight_max) ---
+$w3 = $exp('weight_kg > 0 AND weight_kg <= 3');
+t("Вес до 3 кг: $w3 товаров (демо: 6), 0 < n < всех", $cnt('?weight_max=3') === $w3 && $w3 > 0 && $w3 < $all, 'получено ' . $cnt('?weight_max=3'));
+$w24 = $exp('weight_kg > 0 AND weight_kg <= 2.4');
+t("Вес до 2.4 кг (граница включается): $w24 товаров (демо: 4)", $cnt('?weight_max=2.4') === $w24 && $w24 > 0, 'получено ' . $cnt('?weight_max=2.4'));
+t('Вес «2,4» с запятой = «2.4» с точкой', $cnt('?weight_max=2,4') === $w24 && $cnt('?weight_max=' . urlencode('2,4')) === $w24);
+$catSr = 'category_id = (SELECT id FROM categories WHERE slug = ?)';
+$wSr = $exp("$catSr AND weight_kg > 0 AND weight_kg <= 3.5", ['srednie']);
+t("Категория «Средние» + вес до 3.5 кг: $wSr товаров (демо: 3)", $cnt('srednie/?weight_max=3.5') === $wSr && $wSr > 0 && $wSr < $exp($catSr, ['srednie']), 'получено ' . $cnt('srednie/?weight_max=3.5'));
+$bad = [];
+foreach (['abc', '0', '-1', '1e3', '99999', '2.555', '100.5', '1234', '%2B3', '3.', '.5', '%27%20OR%201=1--', '3%27%20OR%201=1--', '%3Cscript%3E'] as $v) {
+    $r = http('GET', '/catalog/?weight_max=' . $v);
+    $n = (int)txt(dom($r['body']), '//*[@data-count]');
+    if ($r['code'] !== 200 || $n !== $all) $bad[] = "$v → {$r['code']}/$n";
+}
+$r = http('GET', '/catalog/?weight_max[]=1');
+if ($r['code'] !== 200 || (int)txt(dom($r['body']), '//*[@data-count]') !== $all) $bad[] = 'weight_max[]=1 → ' . $r['code'];
+$r = http('GET', '/catalog/?weight_max[a]=1&weight_max[b]=2');
+if ($r['code'] !== 200 || (int)txt(dom($r['body']), '//*[@data-count]') !== $all) $bad[] = 'weight_max[a]=… → ' . $r['code'];
+t('Невалидный вес (abc, 0, -1, 1e3, 99999, 2.555, массив, SQL-инъекция) игнорируется: 200 и все товары', !$bad, implode('; ', $bad));
+t('Вес 100 (верхняя граница) принимается, 100.5 — нет', $cnt('?weight_max=100') === $exp('weight_kg > 0 AND weight_kg <= 100') && $cnt('?weight_max=100.5') === $all);
+t('Вес 0.01 принимается (> 0)', $cnt('?weight_max=0.01') === $exp('weight_kg > 0 AND weight_kg <= 0.01'));
+t('XSS в весе не попадает в страницу', !str_contains(http('GET', '/catalog/?weight_max=%3Cscript%3Ealert(1)%3C/script%3E')['body'], '<script>alert(1)'));
+
+$wp = Db::one('SELECT id, slug, weight_kg FROM products WHERE is_active = 1 AND weight_kg > 0 AND weight_kg <= 100 ORDER BY id LIMIT 1');
+$wpHref = 'href="/product/' . $wp['slug'] . '/"';
+try {
+    Db::run('UPDATE products SET weight_kg = NULL WHERE id = ?', [$wp['id']]);
+    $r = http('GET', '/catalog/?weight_max=100');
+    $n = (int)txt(dom($r['body']), '//*[@data-count]');
+    t('Товар без веса (NULL) исключается при активном фильтре веса', $n === $all - 1 && !str_contains($r['body'], $wpHref), "получено $n, ожидалось " . ($all - 1));
+    $r = http('GET', '/catalog/');
+    t('Товар без веса показывается в каталоге без фильтра', (int)txt(dom($r['body']), '//*[@data-count]') === $all && str_contains($r['body'], $wpHref));
+    resetLimits();
+    $j = json_decode(http('GET', '/api/products/?weight_max=100')['body'], true);
+    $ids = array_column($j['items'] ?? [], 'id');
+    t('API: товар без веса исключается при weight_max', ($j['count'] ?? -1) === $all - 1 && !in_array((int)$wp['id'], $ids, true), 'count=' . ($j['count'] ?? 'нет'));
+    $j = json_decode(http('GET', '/api/products/')['body'], true);
+    $it = array_values(array_filter($j['items'] ?? [], fn($i) => $i['id'] === (int)$wp['id']));
+    t('API: без фильтра товар без веса есть, weight_kg = null', ($j['count'] ?? -1) === $all && $it && $it[0]['weight_kg'] === null);
+    Db::run('UPDATE products SET weight_kg = 0 WHERE id = ?', [$wp['id']]);
+    $n = $cnt('?weight_max=100');
+    t('Товар с весом 0 исключается при активном фильтре веса', $n === $all - 1, "получено $n");
+} finally {
+    Db::run('UPDATE products SET weight_kg = ? WHERE id = ?', [$wp['weight_kg'], $wp['id']]);
+}
+t('Вес товара восстановлен после теста', (string)Db::value('SELECT weight_kg FROM products WHERE id = ?', [$wp['id']]) === (string)$wp['weight_kg']);
+
+$x = dom(http('GET', '/catalog/?weight_max=3')['body']);
+t('Активный фильтр веса → noindex', str_contains(attr($x, '//meta[@name="robots"]', 'content'), 'noindex'));
+t('Активный фильтр веса → canonical без параметра (/catalog/)', str_ends_with(attr($x, '//link[@rel="canonical"]', 'href'), '/catalog/') && !str_contains(attr($x, '//link[@rel="canonical"]', 'href'), 'weight'));
+$xb = dom(http('GET', '/catalog/?weight_max=abc')['body']);
+t('Невалидный вес → нет noindex', !str_contains(attr($xb, '//meta[@name="robots"]', 'content'), 'noindex'));
+$in = $x->query('//form[@id="filters"]//input[@type="number"][@id="f-weight-max"][@name="weight_max"][@step="any"]');
+t('Поле «Вес до» в форме фильтров (#f-weight-max, type=number, step=any)', $in->length === 1);
+t('Поле «Вес до» заполнено из URL (value=3)', $in->length === 1 && $in->item(0) instanceof DOMElement && $in->item(0)->getAttribute('value') === '3');
+t('Без фильтра поле «Вес до» пустое', attr(dom(http('GET', '/catalog/')['body']), '//input[@id="f-weight-max"]', 'value') === '');
+t('Поле «Вес до» не отражает мусор (value пустое при ?weight_max=abc)', attr($xb, '//input[@id="f-weight-max"]', 'value') === '');
+$chip = $x->query('//a[contains(@class,"chip")][contains(normalize-space(.),"вес до 3 кг")]')->item(0);
+t('Чип «вес до 3 кг» снимает фильтр (href /catalog/)', $chip instanceof DOMElement && parse_url($chip->getAttribute('href'), PHP_URL_PATH) === '/catalog/' && !str_contains($chip->getAttribute('href'), 'weight_max'), $chip instanceof DOMElement ? $chip->getAttribute('href') : 'чипа нет');
+$x25 = dom(http('GET', '/catalog/?weight_max=2.5')['body']);
+t('Чип для 2.5 — «вес до 2,5 кг»', $x25->query('//a[contains(@class,"chip")][contains(normalize-space(.),"вес до 2,5 кг")]')->length === 1);
+$x350 = dom(http('GET', '/catalog/?weight_max=3.50')['body']);
+t('Хвостовые нули: 3.50 → поле value=3.5, чип «вес до 3,5 кг», число как для ≤ 3.5', attr($x350, '//input[@id="f-weight-max"]', 'value') === '3.5' && $x350->query('//a[contains(@class,"chip")][contains(normalize-space(.),"вес до 3,5 кг")]')->length === 1 && (int)txt($x350, '//*[@data-count]') === $exp('weight_kg > 0 AND weight_kg <= 3.5'), 'value=' . attr($x350, '//input[@id="f-weight-max"]', 'value'));
+$xs = dom(http('GET', '/catalog/?size[]=S&weight_max=3')['body']);
+$chipS = $xs->query('//a[contains(@class,"chip")][contains(normalize-space(.),"Размер S")]')->item(0);
+$hrefS = $chipS instanceof DOMElement ? $chipS->getAttribute('href') : '';
+t('Чип «Размер S» сохраняет weight_max=3 в ссылке', str_contains($hrefS, 'weight_max=3') && !str_contains(urldecode($hrefS), 'size[]=S') && !str_contains(urldecode($hrefS), 'size[0]=S'), $hrefS ?: 'чипа нет');
+$chipW = $xs->query('//a[contains(@class,"chip")][contains(normalize-space(.),"вес до 3 кг")]')->item(0);
+$hrefW = $chipW instanceof DOMElement ? $chipW->getAttribute('href') : '';
+t('Чип веса при двух фильтрах сохраняет размер и снимает только вес', $hrefW !== '' && !str_contains($hrefW, 'weight_max') && (str_contains(urldecode($hrefW), 'size[]=S') || str_contains(urldecode($hrefW), 'size[0]=S')), $hrefW ?: 'чипа нет');
+t('Сочетание размера и веса считается верно', $cnt('?size[]=S&weight_max=3') === $exp("size_label = 'S' AND weight_kg > 0 AND weight_kg <= 3"));
+$r = http('GET', '/catalog/?weight_max=3', ['headers' => ['X-Requested-With: fetch']]);
+t('AJAX-фильтр по весу: только блок результатов, число совпадает', $r['code'] === 200 && !str_contains($r['body'], '<html') && (int)txt(dom($r['body']), '//*[@data-count]') === $w3);
+
 // ============================================================
 section('6. API');
 $r = http('GET', '/api/products/');
@@ -238,6 +313,24 @@ t('API: несуществующая категория → пустой спи�
 t('API: неизвестный метод → 404 JSON', http('GET', '/api/unknown/')['code'] === 404);
 t('API: GET на /api/lead/ не принимается', http('GET', '/api/lead/')['code'] === 404);
 t('API закрыт от индексации (X-Robots-Tag)', str_contains(http('GET', '/api/products/')['headers']['x-robots-tag'] ?? '', 'noindex'));
+resetLimits();
+$j = json_decode(http('GET', '/api/products/?weight_max=3')['body'], true);
+$it = $j['items'] ?? [];
+t('API: weight_max=3 — число как в БД, у всех weight_kg ≤ 3', ($j['ok'] ?? false) && ($j['count'] ?? -1) === $exp('weight_kg > 0 AND weight_kg <= 3') && count($it) === $j['count'] && !array_filter($it, fn($i) => $i['weight_kg'] === null || $i['weight_kg'] > 3), 'count=' . ($j['count'] ?? 'нет'));
+$j = json_decode(http('GET', '/api/products/?weight_max=2,4')['body'], true);
+t('API: weight_max=2,4 (запятая) = граница 2.4 включается', ($j['count'] ?? -1) === $exp('weight_kg > 0 AND weight_kg <= 2.4'));
+$j = json_decode(http('GET', '/api/products/?category=srednie&weight_max=3.5')['body'], true);
+$it = $j['items'] ?? [];
+t('API: категория srednie + weight_max=3.5 — только srednie, вес ≤ 3.5', ($j['count'] ?? -1) === $exp('category_id = (SELECT id FROM categories WHERE slug = ?) AND weight_kg > 0 AND weight_kg <= 3.5', ['srednie']) && $it && !array_filter($it, fn($i) => $i['category'] !== 'srednie' || $i['weight_kg'] === null || $i['weight_kg'] > 3.5), 'count=' . ($j['count'] ?? 'нет'));
+$bad = [];
+foreach (['abc', '0', '-1', '1e3', '2.555', '%27%20OR%201=1--'] as $v) {
+    $r = http('GET', '/api/products/?weight_max=' . $v);
+    $j = json_decode($r['body'], true);
+    if ($r['code'] !== 200 || ($j['count'] ?? -1) !== count($products)) $bad[] = "$v → {$r['code']}/" . ($j['count'] ?? 'нет');
+}
+$r = http('GET', '/api/products/?weight_max[]=1');
+if ($r['code'] !== 200 || (json_decode($r['body'], true)['count'] ?? -1) !== count($products)) $bad[] = 'weight_max[]=1 → ' . $r['code'];
+t('API: невалидный weight_max игнорируется — полный список', !$bad, implode('; ', $bad));
 
 // ============================================================
 section('7. Формы заявок, антиспам, согласие, Telegram');

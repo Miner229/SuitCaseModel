@@ -141,6 +141,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .filters legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
 .filters__btns { display: grid; gap: 8px; position: sticky; bottom: 0; background: #fff; padding: 12px 0; }
 .range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.range--one { grid-template-columns: 1fr; }
 .range input, .toolbar select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--c-line); border-radius: var(--r-sm); background: #fff; }
 .check { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; font-size: .93rem; }
 .check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--c-brand); }
